@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Hiperlocal</title>
+<style>
+:root {
+  --bg: #0b0d12; --card: #161a23; --borda: #242a38; --texto: #e8eaf0;
+  --sutil: #8a90a0; --acento: #4f7cff; --ok: #3ddc97; --erro: #ff6b6b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; }
+[hidden] { display: none !important; }
+main { max-width: 520px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; padding: 16px; }
+h1 { font-size: 24px; margin: 8px 0 4px; }
+.sub { color: var(--sutil); margin: 0 0 16px; font-size: 14px; }
+label { display: block; font-size: 13px; color: var(--sutil); margin: 16px 0 6px; }
+input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--borda); background: var(--card); color: var(--texto); font-size: 16px; }
+button { font: inherit; border: 0; border-radius: 12px; min-height: 48px; padding: 0 16px; background: var(--acento); color: #fff; font-weight: 600; cursor: pointer; }
+button.sec { background: var(--card); color: var(--texto); border: 1px solid var(--borda); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.grow { flex: 1; }
+.erro { color: var(--erro); font-size: 14px; min-height: 20px; }
+.topo { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #1f2430; }
+.topo .info { flex: 1; min-width: 0; }
+.topo .nome { font-weight: 700; }
+.topo .detalhe { font-size: 13px; color: var(--sutil); }
+.topo .acoes { display: flex; gap: 6px; }
+.topo .acoes button { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.bolinha { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sutil); margin-right: 6px; }
+.bolinha.ok { background: var(--ok); }
+.bolinha.off { background: var(--erro); }
+#mensagens { flex: 1; overflow-y: auto; padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 80%; padding: 10px 12px; border-radius: 14px; background: var(--card); align-self: flex-start; overflow-wrap: anywhere; }
+.msg .autor { font-size: 12px; color: var(--sutil); margin-bottom: 2px; }
+.msg.eu { align-self: flex-end; background: #22305a; }
+.sistema { align-self: center; font-size: 12px; color: var(--sutil); text-align: center; }
+#reacoes { display: flex; gap: 8px; padding: 8px 0; }
+#reacoes button { flex: 1; background: var(--card); border: 1px solid var(--borda); font-size: 22px; min-height: 48px; }
+#formulario { display: flex; gap: 8px; padding-top: 8px; }
+#formulario input { flex: 1; }
+#formulario button { min-width: 88px; }
+#flutuantes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.flutuante { position: absolute; bottom: -40px; font-size: 28px; animation: sobe 2.4s ease-out forwards; }
+@keyframes sobe { to { transform: translateY(-110vh); opacity: 0; } }
+body.cinema { background: #000; color: #5a5a5a; }
+body.cinema .topo, body.cinema #reacoes button, body.cinema input,
+body.cinema button.sec { background: #000; border-color: #141414; color: #5a5a5a; }
+body.cinema button:not(.sec) { background: #111; color: #5a5a5a; }
+body.cinema .msg { background: #0b0b0b; color: #5a5a5a; }
+body.cinema .msg.eu { background: #101010; }
+body.cinema .sistema, body.cinema .msg .autor, body.cinema .detalhe, body.cinema label { color: #333; }
+body.cinema input::placeholder { color: #333; }
+</style>
+</head>
+<body>
+
+<main id="tela-entrada">
+  <div class="grow"></div>
+  <h1>Hiperlocal</h1>
+  <p class="sub">Converse com quem esta na mesma sala. Sem cadastro.</p>
+  <label for="nick">Como voce quer aparecer?</label>
+  <input id="nick" maxlength="20" autocomplete="off">
+  <label for="codigo">Codigo da sala</label>
+  <input id="codigo" maxlength="24" placeholder="Ex.: CINE-SALA3" autocapitalize="characters" autocomplete="off">
+  <p class="erro" id="erroEntrada"></p>
+  <button id="btnEntrar" style="margin-top: 8px;">Entrar na sala</button>
+  <div class="grow"></div>
+  <p class="sub" style="text-align: center; font-size: 12px;">Sua identidade e temporaria e some ao sair.</p>
+</main>
+
+<main id="tela-sala" hidden>
+  <header class="topo">
+    <div class="info">
+      <div class="nome" id="nomeSala"></div>
+      <div class="detalhe"><span class="bolinha" id="bolinha"></span><span id="statusTexto">Conectando…</span></div>
+    </div>
+    <div class="acoes">
+      <button class="sec" id="btnCinema" title="Modo cinema">🌙</button>
+      <button class="sec" id="btnConvidar" title="Convidar">🔗</button>
+      <button class="sec" id="btnSair">Sair</button>
+    </div>
+  </header>
+  <div id="mensagens" aria-live="polite"></div>
+  <div id="reacoes">
+    <button data-emoji="👏" aria-label="Aplaudir">👏</button>
+    <button data-emoji="😂" aria-label="Rir">😂</button>
+    <button data-emoji="😮" aria-label="Surpresa">😮</button>
+    <button data-emoji="🔥" aria-label="Fogo">🔥</button>
+    <button data-emoji="🎉" aria-label="Celebrar">🎉</button>
+  </div>
+  <form id="formulario">
+    <input id="texto" maxlength="280" placeholder="Escreva algo…" autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</main>
+
+<div id="flutuantes"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const estado = { ws: null, sala: null, nick: null, tentativas: 0 };
+
+function mostrarTela(qual) {
+  $('tela-entrada').hidden = qual !== 'entrada';
+  $('tela-sala').hidden = qual !== 'sala';
+}
+
+function status(tipo, texto) {
+  $('bolinha').className = 'bolinha ' + tipo;
+  $('statusTexto').textContent = texto;
+}
+
+function sistema(texto) {
+  const div = document.createElement('div');
+  div.className = 'sistema';
+  div.textContent = texto;
+  $('mensagens').append(div);
+  $('mensagens').scrollTop = $('mensagens').scrollHeight;
+}
+
+function entrar() {
+  const nick = $('nick').value.trim();
+  const codigo = $('codigo').value.trim().toUpperCase();
+  if (nick.length < 2) { $('erroEntrada').textContent = 'O apelido precisa de pelo menos 2 caracteres.'; return; }
+  if (!/^[A-Z0-9-]{3,24}$/.test(codigo)) { $('erroEntrada').textContent = 'Codigo: use letras, numeros ou hifen (3 a 24 caracteres).'; return; }
+  $('erroEntrada').textContent = '';
+  localStorage.setItem('hiperlocal.nick', nick);
+  localStorage.setItem('hiperlocal.sala', codigo);
+  estado.nick = nick;
+  estado.sala = codigo;
+  estado.tentativas = 0;
+  $('nomeSala').textContent = codigo;
+  $('mensagens').innerHTML = '';
+  mostrarTela('sala');
+  conectar();
+}
+
+function urlSocket() {
+  return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
+}
+
+function conectar() {
+  const ws = new WebSocket(urlSocket());
+  estado.ws = ws;
+  status('', 'Conectando…');
+  ws.onopen = () => {
+    estado.tentativas = 0;
+    ws.send(JSON.stringify({ type: 'join', codigo: estado.sala, nick: estado.nick }));
+  };
+  ws.onmessage = (e) => tratar(JSON.parse(e.data));
+  ws.onclose = () => {
+    if (estado.ws !== ws || !estado.sala) return;
+    status('off', 'Sem conexao. Tentando de novo…');
+    const espera = Math.min(15000, 1000 * 2 ** estado.tentativas++);
+    setTimeout(() => { if (estado.sala && estado.ws === ws) conectar(); }, espera);
+  };
+}
+
+function tratar(msg) {
+  if (msg.type === 'joined') {
+    status('ok', 'Conectado · ' + msg.count + ' na sala');
+    sistema('Voce entrou em ' + msg.room + '. So quem esta nesta sala ve suas mensagens.');
+  }
+  if (msg.type === 'presence') status('ok', 'Conectado · ' + msg.count + ' na sala');
+  if (msg.type === 'msg') adicionarMensagem(msg);
+  if (msg.type === 'reaction') reagir(msg.emoji);
+  if (msg.type === 'error') sistema('⚠ ' + msg.message);
+}
+
+function adicionarMensagem({ from, text, ts }) {
+  const div = document.createElement('div');
+  div.className = 'msg' + (from === estado.nick ? ' eu' : '');
+  const autor = document.createElement('div');
+  autor.className = 'autor';
+  autor.textContent = from + ' · ' + new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const corpo = document.createElement('div');
+  corpo.textContent = text;
+  div.append(autor, corpo);
+  $('mensagens').append(div);
+  $('mensagens').scrollTop = $('mensagens').scrollHeight;
+}
+
+function reagir(emoji) {
+  const s = document.createElement('span');
+  s.className = 'flutuante';
+  s.textContent = emoji;
+  s.style.left = (10 + Math.random() * 80) + '%';
+  $('flutuantes').append(s);
+  setTimeout(() => s.remove(), 2500);
+}
+
+$('btnEntrar').onclick = entrar;
+$('nick').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
+$('codigo').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
+$('formulario').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const texto = $('texto').value.trim();
+  if (!texto) return;
+  if (estado.ws && estado.ws.readyState === WebSocket.OPEN) {
+    estado.ws.send(JSON.stringify({ type: 'msg', text: texto }));
+    $('texto').value = '';
+  } else sistema('Sem conexao. Mensagem nao enviada.');
+});
+document.querySelectorAll('#reacoes button').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (estado.ws && estado.ws.readyState === WebSocket.OPEN)
+      estado.ws.send(JSON.stringify({ type: 'reaction', emoji: b.dataset.emoji }));
+  });
+});
+$('btnCinema').onclick = () => {
+  const ativo = document.body.classList.toggle('cinema');
+  localStorage.setItem('hiperlocal.cinema', ativo ? '1' : '0');
+};
+$('btnConvidar').onclick = async () => {
+  const link = location.origin + '/?sala=' + encodeURIComponent(estado.sala);
+  try { await navigator.clipboard.writeText(link); sistema('Link copiado: ' + link); }
+  catch { sistema('Link: ' + link); }
+};
+$('btnSair').onclick = () => {
+  const ws = estado.ws;
+  estado.sala = null;
+  estado.ws = null;
+  if (ws) ws.close();
+  mostrarTela('entrada');
+};
+
+(function iniciar() {
+  const params = new URLSearchParams(location.search);
+  $('nick').value = localStorage.getItem('hiperlocal.nick') || 'anon-' + Math.floor(Math.random() * 0x10000).toString(16).padStart(4, '0');
+  $('codigo').value = (params.get('sala') || localStorage.getItem('hiperlocal.sala') || '').toUpperCase();
+  if (localStorage.getItem('hiperlocal.cinema') === '1') document.body.classList.add('cinema');
+  mostrarTela('entrada');
+})();
+</script>
+</body>
+</html>
