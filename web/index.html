@@ -102,6 +102,27 @@ footer{border-top:1px solid var(--borda);padding:36px 0 48px;color:var(--sutil);
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 footer .dir{margin-left:auto}
 footer a{color:var(--sutil)}
+.usos button.uso{cursor:pointer;font:inherit;color:var(--texto);transition:all .15s}
+.usos button.uso:hover{border-color:var(--verde);transform:translateY(-1px)}
+.usos button.uso.ativo{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:800}
+.guia{margin-top:22px;background:var(--card);border:2px solid var(--verde);border-radius:22px;padding:26px;box-shadow:0 18px 40px rgba(7,94,84,.14)}
+.guia h3{margin:0 0 4px;font-size:23px}
+.guia .frase{color:var(--sutil);margin:0 0 18px}
+.progresso{height:14px;background:#e9e2c8;border-radius:999px;overflow:hidden;margin-bottom:20px}
+.progresso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--dourado));border-radius:999px;transition:width .35s}
+.etapas{display:grid;gap:12px;margin-bottom:22px}
+.etapa{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:var(--texto);
+ background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:16px;cursor:pointer}
+.etapa .bolha{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--borda);
+ display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--teal)}
+.etapa.feita{border-color:var(--verde);background:#eef9e4}
+.etapa.feita .bolha{background:var(--verde);border-color:var(--verde);color:#fff}
+.etapa b{display:block;margin-bottom:2px}
+.etapa span{color:var(--sutil);font-size:15px}
+.guia .acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.guia .dica{color:var(--sutil);font-size:14px}
+@media(max-width:640px){.guia{padding:20px}.guia .acoes .btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -116,6 +137,7 @@ footer a{color:var(--sutil)}
       <a href="#como-funciona">Como funciona</a>
       <a href="#tese">A ideia</a>
       <a href="#app">Baixar o app</a>
+      <a href="#organizadores">Para organizadores</a>
       <a href="https://www.instagram.com/versatoria.app/" target="_blank" rel="noopener">Instagram</a>
       <a class="btn" href="/converse">Entrar numa sala</a>
     </nav>
@@ -231,16 +253,19 @@ footer a{color:var(--sutil)}
 <section class="alt">
   <div class="wrap">
     <h2>Feito para o momento</h2>
-    <p class="sub">Salas que nascem com o lugar e morrem com ele. Com modo cinema 🌙 para não acender a tela de ninguém.</p>
-    <div class="usos">
-      <span class="uso">🎬 Cinema e teatro</span>
-      <span class="uso">🎓 Sala de aula</span>
-      <span class="uso">🎪 Eventos e feiras</span>
-      <span class="uso">🏢 Prédio e condomínio</span>
-      <span class="uso">🏘️ Bairro e rua</span>
-      <span class="uso">🚌 Viagem e excursão</span>
-      <span class="uso">⛪ Comunidade</span>
-      <span class="uso">🏟️ Estádio</span>
+    <p class="sub">Salas que nascem com o lugar e morrem com ele. Com modo cinema 🌙 para não acender a tela de ninguém.
+      <strong>Toque no seu lugar</strong> que a gente te pega pela mão, passo a passo 👇</p>
+    <div class="usos" id="usos" role="tablist" aria-label="Escolha o seu lugar"></div>
+    <div class="guia" id="guia" aria-live="polite">
+      <h3 id="guiaTitulo"></h3>
+      <p class="frase" id="guiaFrase"></p>
+      <div class="progresso" aria-hidden="true"><i id="guiaBarra"></i></div>
+      <div class="etapas" id="guiaEtapas"></div>
+      <div class="acoes">
+        <a class="btn grande" id="guiaCta" href="/converse">💬 Criar minha sala</a>
+        <button class="btn grande sec" id="guiaCopiar" type="button">📋 Copiar o código</button>
+        <span class="dica" id="guiaDica"></span>
+      </div>
     </div>
     <div class="grade" style="margin-top:36px">
       <div class="cartao"><div class="icone">🕶️</div><h3>Sem cadastro</h3><p>Você entra com um apelido temporário. Nenhuma conta, nenhum e-mail, nenhum perfil.</p></div>
@@ -267,6 +292,45 @@ footer a{color:var(--sutil)}
   </div>
 </section>
 
+
+<section id="organizadores">
+  <div class="wrap">
+    <h2>🎪 Para organizadores</h2>
+    <p class="sub">Evento, escola, igreja, condomínio ou feira: sua sala com nome próprio, moderação e identidade — e todo mundo conversando sem depender de sinal.</p>
+    <div class="grade">
+      <div class="cartao"><div class="icone">🆓</div><h3>Grátis, pra todo mundo</h3><p>Salas por código, conversa efêmera, modo cinema e wifi híbrido. Sem cadastro, sem limite de salas. É a alma do Versatoria — e continua grátis.</p></div>
+      <div class="cartao"><div class="icone">⭐</div><h3>PRO Organizador — R$ 19,90/mês</h3><p>Sala fixa com nome e logo do seu lugar, código reservado, moderação (fixar aviso, silenciar, expulsar), QR code pra divulgar e página própria do lugar.</p></div>
+      <div class="cartao"><div class="icone">🎟️</div><h3>Evento avulso — R$ 49/evento</h3><p>Show, feira, congresso ou festa: sala oficial do evento por até 7 dias, com moderação e QR code nos cartazes. Sem mensalidade.</p></div>
+      <div class="cartao"><div class="icone">🏷️</div><h3>White-label — a partir de R$ 99/mês</h3><p>O Versatoria com a cara da sua marca: nome, cores e logo seus, pra rede de eventos, escolas ou igrejas.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:28px"><a class="btn grande" href="mailto:contato@versatoria.com.br?subject=Versatoria%20PRO%20para%20meu%20lugar%2Fevento" target="_blank" rel="noopener">📧 Falar por e-mail</a></div>
+    <p class="nota">Escolas e comunidades: condições especiais — chama no e-mail.</p>
+  </div>
+</section>
+
+<section id="anuncie" class="alt">
+  <div class="wrap">
+    <h2>🏘️ Anuncie no bairro</h2>
+    <p class="sub">Seu comércio aparecendo pra quem está <strong>na mesma rua, na mesma feira, no mesmo prédio</strong> — o anúncio mais perto que existe.</p>
+    <div class="grade">
+      <div class="cartao"><div class="icone">📍</div><h3>Sala patrocinada — R$ 29,90/mês</h3><p>A sala do bairro ou da feira com o nome do seu comércio: “FEIRA-LIVRE · oferecimento Padaria do Zé”. Presença onde a conversa acontece.</p></div>
+      <div class="cartao"><div class="icone">📣</div><h3>Aviso do comércio</h3><p>Um aviso fixado na sala do lugar: “pastel saindo agora”, “promoção até às 18h”. Direto, local, sem spam pra cidade inteira.</p></div>
+      <div class="cartao"><div class="icone">🤝</div><h3>Sem algoritmo, sem leilão</h3><p>Preço fixo e simples, combinado por e-mail. Você paga pelo bairro, não por clique.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:28px"><a class="btn grande" href="mailto:contato@versatoria.com.br?subject=Quero%20anunciar%20meu%20com%C3%A9rcio%20no%20Versatoria" target="_blank" rel="noopener">💬 Anunciar meu comércio</a></div>
+  </div>
+</section>
+
+<section id="apoie">
+  <div class="wrap baixar">
+    <div class="caixa">
+      <h2>💛 Apoie o Versatoria</h2>
+      <p>O Versatoria é um projeto independente, feito em Bauru/SP. Se ele te ajudou a conversar com quem estava do seu lado, apoie com qualquer valor — ajuda a manter o servidor no ar e o app evoluindo.</p>
+      <div class="ctas"><a class="btn grande" href="mailto:contato@versatoria.com.br?subject=Quero%20apoiar%20o%20Versatoria" target="_blank" rel="noopener">💛 Quero apoiar</a></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2>Perguntas rápidas</h2>
@@ -287,9 +351,98 @@ footer a{color:var(--sutil)}
 <footer>
   <div class="wrap">
     <span style="display:inline-flex;align-items:center;gap:10px"><img src="/assets/logo.png" alt="" width="34" height="34" style="border-radius:9px"><strong style="color:var(--texto)">Versatoria</strong> · conversa hiperlocal</span>
-    <span class="dir"><a href="/converse">Entrar numa sala</a> · <a href="#app">Baixar o app</a> · <a href="https://www.instagram.com/versatoria.app/" target="_blank" rel="noopener">@versatoria.app</a> · versatoria.com.br</span>
+    <span class="dir"><a href="/converse">Entrar numa sala</a> · <a href="#app">Baixar o app</a>
+      <a href="#organizadores">Para organizadores</a> · <a href="https://www.instagram.com/versatoria.app/" target="_blank" rel="noopener">@versatoria.app</a> · versatoria.com.br</span>
   </div>
 </footer>
 
+
+<script>
+const CENARIOS=[
+ {id:'cinema',icone:'🎬',nome:'Cinema e teatro',codigo:'CINE-SALA3',
+  frase:'A sala do filme, sem acender a tela de ninguém. Reaja junto, em silêncio.',
+  passos:[['Escolha o código da sessão','Use o nome da sala + horário, tipo CINE-SALA3. Quem está na mesma sessão digita o mesmo código.'],
+          ['Mostre o código antes de apagar a luz','No cartaz, no ingresso ou falando baixinho pra fileira: “entra na sala CINE-SALA3”.'],
+          ['Entre com um apelido e ligue o modo cinema','Tela escura, sem som e sem vibração. Ninguém ao lado percebe.'],
+          ['Reaja durante o filme','Comente a cena, mande 👏 no final. Acabou a sessão, a sala some.']]},
+ {id:'aula',icone:'🎓',nome:'Sala de aula',codigo:'TURMA-7B',
+  frase:'Perguntas e avisos da turma, sem grupo eterno e sem expor ninguém.',
+  passos:[['Crie o código da turma','Tipo TURMA-7B ou MATEMATICA-2ANO. Um código por turma ou por aula.'],
+          ['Escreva o código no quadro','A turma entra em segundos, sem cadastro e sem passar número de celular.'],
+          ['Use apelidos','Quem tem vergonha de perguntar em voz alta pergunta na sala.'],
+          ['Feche ao fim da aula','A conversa morre com a aula. Amanhã, sala nova.']]},
+ {id:'eventos',icone:'🎪',nome:'Eventos e feiras',codigo:'FEIRA-LIVRE',
+  frase:'A feira inteira conversando: promoções, achados e onde está o pastel.',
+  passos:[['Crie o código do evento','Tipo FEIRA-LIVRE ou SHOW-SABADO. Curto e fácil de falar.'],
+          ['Espalhe em cartazes e barracas','Um cartaz na entrada: “Converse com a feira: código FEIRA-LIVRE”.'],
+          ['Comércios participam da conversa','“Pastel saindo agora na barraca 4” — direto pra quem está ali.'],
+          ['Acabou o evento, acabou a sala','Sem grupo abandonado depois. Na próxima edição, código novo.']]},
+ {id:'predio',icone:'🏢',nome:'Prédio e condomínio',codigo:'PREDIO-AZUL',
+  frase:'Vizinhos se falando sem grupo de WhatsApp infinito e sem expor o número.',
+  passos:[['Crie o código do prédio','Tipo PREDIO-AZUL ou CONDOMINIO-SOL. Um código por torre ou bloco.'],
+          ['Cole o aviso no elevador','“Sala dos vizinhos no Versatoria: código PREDIO-AZUL”.'],
+          ['Combine o uso','Achados e perdidos, carona, encomenda na portaria, aviso de obra.'],
+          ['Sem número, sem perfil','Apelido temporário. Saiu da sala, sumiu.']]},
+ {id:'bairro',icone:'🏘️',nome:'Bairro e rua',codigo:'MINHA-RUA',
+  frase:'A rua conversando com a rua: avisos, ajuda e comércio local.',
+  passos:[['Crie o código da rua ou do bairro','Tipo MINHA-RUA ou BAIRRO-CENTRO. Fácil de lembrar e de contar.'],
+          ['Conte pros vizinhos e comércios','Padaria, mercadinho e banca são os melhores divulgadores.'],
+          ['Use pra vida real','“Cachorro solto na esquina”, “promoção até às 18h”, “alguém tem escada?”.'],
+          ['Quem quiser patrocina a sala','O comércio do bairro pode assinar a sala — veja “Anuncie no bairro”.']]},
+ {id:'viagem',icone:'🚌',nome:'Viagem e excursão',codigo:'EXCURSAO-01',
+  frase:'O ônibus inteiro na mesma conversa, até sem sinal na estrada.',
+  passos:[['Crie o código da viagem','Tipo EXCURSAO-01 ou VIAGEM-PRAIA. Antes de sair, todo mundo entra.'],
+          ['Avise no embarque','O guia fala o código uma vez e o grupo inteiro está dentro.'],
+          ['Sem sinal? Sem problema','No app, a conversa anda de aparelho em aparelho, mesmo na estrada.'],
+          ['Combine paradas e fotos','“Parada em 10 minutos”, “quem viu a placa?” — tudo num lugar só.']]},
+ {id:'comunidade',icone:'⛪',nome:'Comunidade',codigo:'COMUNIDADE',
+  frase:'Igreja, grupo de jovens, associação: presença e avisos sem barulho.',
+  passos:[['Crie o código da comunidade','Tipo COMUNIDADE ou GRUPO-JOVENS. Um por ministério ou encontro.'],
+          ['Mostre na tela ou no boletim','Quem chegou entra na hora, sem baixar nada se não quiser.'],
+          ['Modo silencioso no culto ou reunião','Avisos e pedidos sem interromper o momento.'],
+          ['A conversa fica no encontro','Terminou, a sala se encerra. O próximo encontro começa do zero.']]},
+ {id:'estadio',icone:'🏟️',nome:'Estádio',codigo:'TORCIDA-LESTE',
+  frase:'A arquibancada inteira reagindo junta, mesmo com a rede congestionada.',
+  passos:[['Crie o código do setor','Tipo TORCIDA-LESTE ou SETOR-4. Um código por arquibancada.'],
+          ['Espalhe entre a torcida','Faixa, grito e boca a boca: o código é curto de propósito.'],
+          ['Rede lotada? O app resolve','Aparelho a aparelho, sem depender da operadora no meio da multidão.'],
+          ['Comemore junto','Gol, zoação e foto da festa — e no apito final, a sala some.']]}
+];
+const usos=document.getElementById('usos'),titulo=document.getElementById('guiaTitulo'),
+ frase=document.getElementById('guiaFrase'),etapas=document.getElementById('guiaEtapas'),
+ barra=document.getElementById('guiaBarra'),cta=document.getElementById('guiaCta'),
+ copiar=document.getElementById('guiaCopiar'),dica=document.getElementById('guiaDica');
+let atual=CENARIOS[0];
+function render(c){
+ atual=c;
+ [...usos.children].forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('ativo',on);b.setAttribute('aria-selected',on)});
+ titulo.textContent=c.icone+' '+c.nome;
+ frase.textContent=c.frase;
+ etapas.innerHTML='';
+ c.passos.forEach((p,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='etapa';
+  b.innerHTML='<span class="bolha">'+(i+1)+'</span><span><b></b><span></span></span>';
+  b.querySelector('b').textContent=p[0];b.querySelector('span span').textContent=p[1];
+  b.onclick=()=>{b.classList.toggle('feita');b.querySelector('.bolha').textContent=b.classList.contains('feita')?'✓':(i+1);progresso()};
+  etapas.appendChild(b);
+ });
+ cta.href='/converse?sala='+encodeURIComponent(c.codigo);
+ cta.textContent='💬 Criar minha sala · '+c.codigo;
+ dica.textContent='Toque nos passos conforme for fazendo. O código já vai preenchido.';
+ progresso();
+}
+function progresso(){
+ const total=etapas.children.length,feitas=etapas.querySelectorAll('.feita').length;
+ barra.style.width=(total?feitas/total*100:0)+'%';
+ if(total&&feitas===total)dica.textContent='🎉 Pronto! Agora é só tocar em “Criar minha sala”.';
+}
+CENARIOS.forEach(c=>{
+ const b=document.createElement('button');b.type='button';b.className='uso';b.dataset.id=c.id;
+ b.setAttribute('role','tab');b.textContent=c.icone+' '+c.nome;b.onclick=()=>render(c);usos.appendChild(b);
+});
+copiar.onclick=async()=>{try{await navigator.clipboard.writeText(atual.codigo);copiar.textContent='✅ Código copiado: '+atual.codigo}
+ catch(e){copiar.textContent='Código: '+atual.codigo}setTimeout(()=>copiar.textContent='📋 Copiar o código',2500)};
+render(CENARIOS[0]);
+</script>
 </body>
 </html>
