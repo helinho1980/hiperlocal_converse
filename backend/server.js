@@ -16,6 +16,7 @@ const TIPOS = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
@@ -47,7 +48,7 @@ const server = http.createServer((req, res) => {
         return res.end();
       }
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Versatoria</title><body style="background:#0b0d12;color:#eef0f6;font-family:system-ui;text-align:center;padding:64px 20px"><h1>Versatoria</h1><p>Essa pagina nao existe (ainda).</p><p><a style="color:#4f7cff" href="/">Voltar para o inicio</a> · <a style="color:#4f7cff" href="/converse">Entrar numa sala</a></p></body></html>');
+      return res.end('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Versatoria</title><body style="background:#f7f1dd;color:#123b36;font-family:system-ui;text-align:center;padding:64px 20px"><h1>Versatoria</h1><p>Essa pagina nao existe (ainda).</p><p><a style="color:#075e54" href="/">Voltar para o inicio</a> · <a style="color:#075e54" href="/converse">Entrar numa sala</a></p></body></html>');
     }
     const tipo = TIPOS[path.extname(arquivo)] || 'application/octet-stream';
     const cabecalhos = { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff' };
