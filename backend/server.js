@@ -14,8 +14,16 @@ const REACOES = new Set(['👏', '😂', '😮', '🔥', '🎉']);
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8'
+  '.css': 'text/css; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.apk': 'application/vnd.android.package-archive'
 };
+
+// Rotas amigaveis: / = landing Versatoria, /converse = sala de conversa.
+const ROTAS = { '/': '/index.html', '/converse': '/converse.html' };
 
 const salas = new Map();
 
@@ -27,12 +35,24 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({ ok: true, salas: salas.size }));
   }
 
-  const arquivo = path.resolve(WEB_DIR, '.' + (url === '/' ? '/index.html' : decodeURIComponent(url)));
+  const rota = ROTAS[url] || decodeURIComponent(url);
+  const arquivo = path.resolve(WEB_DIR, '.' + rota);
   if (!arquivo.startsWith(WEB_DIR)) { res.writeHead(403); return res.end(); }
 
   fs.readFile(arquivo, (err, dados) => {
-    if (err) { res.writeHead(404); return res.end('Nao encontrado'); }
-    res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arquivo)] || 'application/octet-stream' });
+    if (err) {
+      // APK ainda nao publicado: volta para a secao de download da landing.
+      if (url === '/app/versatoria.apk') {
+        res.writeHead(302, { Location: '/#app' });
+        return res.end();
+      }
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Versatoria</title><body style="background:#0b0d12;color:#eef0f6;font-family:system-ui;text-align:center;padding:64px 20px"><h1>Versatoria</h1><p>Essa pagina nao existe (ainda).</p><p><a style="color:#4f7cff" href="/">Voltar para o inicio</a> · <a style="color:#4f7cff" href="/converse">Entrar numa sala</a></p></body></html>');
+    }
+    const tipo = TIPOS[path.extname(arquivo)] || 'application/octet-stream';
+    const cabecalhos = { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff' };
+    if (arquivo.endsWith('.apk')) cabecalhos['Content-Disposition'] = 'attachment; filename="versatoria.apk"';
+    res.writeHead(200, cabecalhos);
     res.end(dados);
   });
 });
